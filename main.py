@@ -208,10 +208,22 @@ def main():
     cv.hline(60, W - 60, 948, INK, 1)
     centered(cv, 956, "ONE IMAGE - FIVE STORIES - 27 NOVEMBER 2026", 2, GREY)
 
-    cv.save("entry.png")
+    # The grader reads /output/entry.png: write there first, then locally.
+    # Each target is best-effort; one success is enough.
+    targets = []
     if os.path.isdir("/output"):
-        cv.save("/output/entry.png")
-    print("wrote entry.png, lead block ends at y =", y)
+        targets.append("/output/entry.png")
+    targets.append("entry.png")
+    written = []
+    for path in targets:
+        try:
+            cv.save(path)
+            written.append(path)
+        except OSError:
+            pass
+    if not written:
+        raise SystemExit("could not write entry.png anywhere")
+    print("wrote", ", ".join(written), "- lead block ends at y =", y)
 
 
 if __name__ == "__main__":
