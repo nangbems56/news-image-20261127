@@ -22,7 +22,7 @@ The five stories (27 November 2026):
 python3 main.py
 ```
 
-That writes `./entry.png` (1000x1000) in the current directory. Python 3 with Pillow; headlines are data inside `main.py`, so no network is needed.
+That writes `./entry.png` (1000x1000) in the current directory. Python 3, standard library only — the PNG encoder and the 5x7 bitmap font are hand-rolled inside `main.py`, so there is nothing to install and no network is needed. The program is fully deterministic: two runs produce byte-identical output.
 
 ## License
 
